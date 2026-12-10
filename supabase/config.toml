@@ -1,0 +1,7 @@
+project_id = "app-consignado"
+
+[auth]
+enable_signup = false
+
+[functions.invite-seller]
+verify_jwt = false
