@@ -2,6 +2,7 @@ import { client, unwrap } from './api.js';
 import { button, e, input, notice, values } from './ui.js';
 
 const description = 'Gerencie produtos, vendas e acertos em um só lugar.';
+const minimumPasswordLength = 8;
 
 export function authFrame(body) {
   return `<main class="auth"><div class="auth-brand"><img class="brand-mark" src="./logo.png" alt="Consigna" width="160" height="160">
@@ -60,10 +61,10 @@ function recovery(root, email) {
 }
 
 export function setPassword(root, done) {
-  root.innerHTML = authFrame(`<h1>Definir senha</h1><p>Crie uma senha com pelo menos 12 caracteres.</p>
+  root.innerHTML = authFrame(`<h1>Definir senha</h1><p>Crie uma senha com pelo menos ${minimumPasswordLength} caracteres.</p>
     <form class="auth-form">
-      ${input('password', 'Nova senha', 'password', '', 'required minlength="12" autocomplete="new-password"')}
-      ${input('confirm', 'Confirme a senha', 'password', '', 'required minlength="12" autocomplete="new-password"')}
+      ${input('password', 'Nova senha', 'password', '', `required minlength="${minimumPasswordLength}" autocomplete="new-password"`)}
+      ${input('confirm', 'Confirme a senha', 'password', '', `required minlength="${minimumPasswordLength}" autocomplete="new-password"`)}
       <button class="button primary" type="submit">Salvar senha</button>
     </form>`);
   const form = root.querySelector('form');
